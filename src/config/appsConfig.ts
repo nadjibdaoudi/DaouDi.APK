@@ -101,8 +101,9 @@ export const DAOUDI_CONFIG = {
     copyrightYear: '2026',
     /** Optional official brand logo path. Falls back to crisp geometric mark if null. */
     logoUrl: null as string | null,
-    githubOrgUrl: null as string | null,
-    supportEmail: 'support@daoudi-apps.example',
+    githubOrgUrl: 'https://github.com/nadjibdaoudi/DaouDi.APK' as string | null,
+    /** Set to a real support email to enable mailto drafts; leave null to route via GitHub Issues. */
+    supportEmail: null as string | null,
   },
 
   apps: {
@@ -453,7 +454,7 @@ export const DAOUDI_CONFIG = {
       id: 'mob-home',
       platform: 'mobile',
       aspect: '9/16',
-      imageUrl: '/src/assets/images/daoudi_mobile_home_1796232964135.jpg',
+      imageUrl: './images/daoudi_mobile_home_1796232964135.jpg',
       title: {
         en: 'Home & Discovery Feed',
         ar: 'الشاشة الرئيسية والاستكشاف',
@@ -469,7 +470,7 @@ export const DAOUDI_CONFIG = {
       id: 'mob-player',
       platform: 'mobile',
       aspect: '9/16',
-      imageUrl: '/src/assets/images/daoudi_mobile_player_1796232965012.jpg',
+      imageUrl: './images/daoudi_mobile_player_1796232965012.jpg',
       title: {
         en: 'Video Watch Page',
         ar: 'صفحة مشاهدة الفيديو',
@@ -485,7 +486,7 @@ export const DAOUDI_CONFIG = {
       id: 'mob-music',
       platform: 'mobile',
       aspect: '9/16',
-      imageUrl: '/src/assets/images/daoudi_mobile_music_1796232965068.jpg',
+      imageUrl: './images/daoudi_mobile_music_1796232965068.jpg',
       title: {
         en: 'Music Now Playing',
         ar: 'مشغل الموسيقى',
@@ -501,7 +502,7 @@ export const DAOUDI_CONFIG = {
       id: 'mob-library',
       platform: 'mobile',
       aspect: '9/16',
-      imageUrl: '/src/assets/images/daoudi_mobile_library_1796232966206.jpg',
+      imageUrl: './images/daoudi_mobile_library_1796232966206.jpg',
       title: {
         en: 'Personal Media Library',
         ar: 'مكتبة الوسائط الشخصية',
@@ -517,7 +518,7 @@ export const DAOUDI_CONFIG = {
       id: 'tv-home',
       platform: 'tv',
       aspect: '16/9',
-      imageUrl: '/src/assets/images/daoudi_tv_home_1796232965735.jpg',
+      imageUrl: './images/daoudi_tv_home_1796232965735.jpg',
       title: {
         en: 'DaouDi_TV Home Interface',
         ar: 'واجهة DaouDi_TV الرئيسية',
@@ -533,7 +534,7 @@ export const DAOUDI_CONFIG = {
       id: 'tv-player',
       platform: 'tv',
       aspect: '16/9',
-      imageUrl: '/src/assets/images/daoudi_tv_player_1796232967761.jpg',
+      imageUrl: './images/daoudi_tv_player_1796232967761.jpg',
       title: {
         en: 'DaouDi_TV Cinema Player',
         ar: 'مشغل DaouDi_TV السينمائي',

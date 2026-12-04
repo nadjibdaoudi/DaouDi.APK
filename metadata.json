@@ -1,6 +1,0 @@
-{
-  "name": "DaouDi Official Apps",
-  "description": "Official portal for DaouDi and DaouDi_TV Android applications for smartphones, tablets, Android TV, Google TV, and TV boxes.",
-  "requestFramePermissions": [],
-  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
-}

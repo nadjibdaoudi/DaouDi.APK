@@ -12,7 +12,7 @@ import type { AppConfig, Language } from '../config/appsConfig';
 import { DAOUDI_CONFIG } from '../config/appsConfig';
 import type { TranslationDictionary } from '../i18n/translations';
 import { pickText } from '../i18n/translations';
-import { formatSha256Preview, isDownloadConfigured } from '../utils/appLogic';
+import { formatSha256Preview, isDownloadConfigured, resolveArchSha256 } from '../utils/appLogic';
 import { DaouDiMobileIcon, DaouDiTvIcon } from './BrandLogos';
 
 interface DownloadsCenterProps {
@@ -250,7 +250,7 @@ export const DownloadsCenter: React.FC<DownloadsCenterProps> = ({
           {shaExpanded && (
             <div className="mt-3 space-y-2 rounded-xl border border-white/[0.06] bg-[#090A0E] p-3.5">
               {app.architectures.map((arch) => {
-                const hash = arch.sha256;
+                const hash = resolveArchSha256(app, arch);
                 const copyKey = `${app.id}-${arch.id}`;
                 return (
                   <div

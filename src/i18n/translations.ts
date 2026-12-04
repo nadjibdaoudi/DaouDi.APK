@@ -165,6 +165,10 @@ export interface TranslationDictionary {
       };
       successTitle: string;
       successBody: string;
+      openGithubIssue: string;
+      sendViaEmail: string;
+      copyMessage: string;
+      copiedMessage: string;
       sendAnother: string;
     };
   };
@@ -493,7 +497,11 @@ export const TRANSLATIONS: Record<Language, TranslationDictionary> = {
         },
         successTitle: 'Message Prepared',
         successBody:
-          'Your support note has been validated. You can also open a direct email draft or check GitHub Issues once repositories are linked.',
+          'Your support note has been validated. Submit it directly via GitHub Issues or copy it below.',
+        openGithubIssue: 'Submit via GitHub Issues',
+        sendViaEmail: 'Open Email Draft',
+        copyMessage: 'Copy Message',
+        copiedMessage: 'Copied',
         sendAnother: 'Send another message',
       },
     },
@@ -817,7 +825,11 @@ export const TRANSLATIONS: Record<Language, TranslationDictionary> = {
         },
         successTitle: 'تم تجهيز رسالتك بنجاح',
         successBody:
-          'تم التحقق من بيانات الطلب بنجاح. يمكنك أيضاً متابعة التحديثات أو فتح تذكرة في GitHub عند ربط المستودع.',
+          'تم التحقق من بيانات الطلب بنجاح. يمكنك إرساله مباشرة عبر GitHub Issues أو نسخه من الأسفل.',
+        openGithubIssue: 'إرسال عبر GitHub Issues',
+        sendViaEmail: 'فتح مسودة بريد',
+        copyMessage: 'نسخ الرسالة',
+        copiedMessage: 'تم النسخ',
         sendAnother: 'إرسال رسالة أخرى',
       },
     },
@@ -1151,7 +1163,11 @@ export const TRANSLATIONS: Record<Language, TranslationDictionary> = {
         },
         successTitle: 'Message préparé',
         successBody:
-          'Votre demande a été validée. Vous pourrez également suivre les tickets GitHub dès que les dépôts seront liés.',
+          'Votre demande a été validée. Soumettez-la directement via GitHub Issues ou copiez le message ci-dessous.',
+        openGithubIssue: 'Envoyer via GitHub Issues',
+        sendViaEmail: 'Ouvrir un e-mail',
+        copyMessage: 'Copier le message',
+        copiedMessage: 'Copié',
         sendAnother: 'Envoyer un autre message',
       },
     },

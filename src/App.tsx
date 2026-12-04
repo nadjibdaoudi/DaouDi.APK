@@ -2,7 +2,12 @@ import { useState, useEffect } from 'react';
 import { X, FileCode2 } from 'lucide-react';
 import type { Language, ScreenshotItem } from './config/appsConfig';
 import { TRANSLATIONS } from './i18n/translations';
-import { getDirectionForLanguage, isDownloadConfigured } from './utils/appLogic';
+import {
+  getDirectionForLanguage,
+  getInitialLanguage,
+  isDownloadConfigured,
+  persistLanguage,
+} from './utils/appLogic';
 import { Navbar } from './components/Navbar';
 import { HeroSection } from './components/HeroSection';
 import { MobileAppSection } from './components/MobileAppSection';
@@ -15,7 +20,7 @@ import { InstallationGuides, type GuidePlatformTab } from './components/Installa
 import { SupportAndFooter } from './components/SupportAndFooter';
 
 export default function App() {
-  const [language, setLanguage] = useState<Language>('en');
+  const [language, setLanguage] = useState<Language>(() => getInitialLanguage());
   const [lightboxItem, setLightboxItem] = useState<ScreenshotItem | null>(null);
   const [activeGuideTab, setActiveGuideTab] = useState<GuidePlatformTab>('smartphones');
   const [pendingNotice, setPendingNotice] = useState<{ label: string } | null>(null);
@@ -23,13 +28,23 @@ export default function App() {
   const t = TRANSLATIONS[language];
   const dir = getDirectionForLanguage(language);
 
-  // Sync HTML lang, dir (RTL for Arabic), and localized page title without reloading
+  // Sync HTML lang, dir (RTL for Arabic), localized page title, and local preference
   useEffect(() => {
     const html = document.documentElement;
     html.setAttribute('lang', language);
     html.setAttribute('dir', dir);
     document.title = t.meta.pageTitle;
+    persistLanguage(language);
   }, [language, dir, t.meta.pageTitle]);
+
+  useEffect(() => {
+    if (!pendingNotice) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setPendingNotice(null);
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [pendingNotice]);
 
   const handleTriggerDownload = (
     _appId: 'mobile' | 'tv',

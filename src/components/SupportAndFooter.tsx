@@ -1,8 +1,15 @@
-import React, { useState } from 'react';
-import { ChevronDown, Mail, Send, CheckCircle2, Github, X } from 'lucide-react';
+import React, { useEffect, useState } from 'react';
+import { ChevronDown, Mail, Send, CheckCircle2, Github, X, ExternalLink, Copy, Check } from 'lucide-react';
 import { DAOUDI_CONFIG } from '../config/appsConfig';
 import type { TranslationDictionary } from '../i18n/translations';
-import { isDownloadConfigured, validateSupportForm, type SupportFormValues } from '../utils/appLogic';
+import {
+  buildGitHubIssueUrl,
+  buildSupportMailtoUrl,
+  isDownloadConfigured,
+  isEmailConfigured,
+  validateSupportForm,
+  type SupportFormValues,
+} from '../utils/appLogic';
 import { DaouDiBrandMark } from './BrandLogos';
 
 interface SupportAndFooterProps {
@@ -21,7 +28,17 @@ export const SupportAndFooter: React.FC<SupportAndFooterProps> = ({ t }) => {
     Partial<Record<keyof SupportFormValues, 'required' | 'invalid_email' | 'too_short'>>
   >({});
   const [submitted, setSubmitted] = useState(false);
+  const [copiedMessage, setCopiedMessage] = useState(false);
   const [legalModal, setLegalModal] = useState<'privacy' | 'terms' | null>(null);
+
+  useEffect(() => {
+    if (!legalModal) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setLegalModal(null);
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [legalModal]);
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
@@ -34,8 +51,26 @@ export const SupportAndFooter: React.FC<SupportAndFooterProps> = ({ t }) => {
     setSubmitted(true);
   };
 
+  const handleCopySupportNote = async () => {
+    const text = [
+      `Name: ${formValues.name.trim()}`,
+      `Email: ${formValues.email.trim()}`,
+      `Topic: ${formValues.topic}`,
+      '',
+      formValues.message.trim(),
+    ].join('\n');
+    try {
+      await navigator.clipboard.writeText(text);
+      setCopiedMessage(true);
+      setTimeout(() => setCopiedMessage(false), 2000);
+    } catch {
+      // Ignore clipboard failures in restricted environments
+    }
+  };
+
   const handleReset = () => {
     setSubmitted(false);
+    setCopiedMessage(false);
     setFormValues({
       name: '',
       email: '',
@@ -46,6 +81,8 @@ export const SupportAndFooter: React.FC<SupportAndFooterProps> = ({ t }) => {
 
   const githubUrl = DAOUDI_CONFIG.brand.githubOrgUrl;
   const hasGithub = isDownloadConfigured(githubUrl);
+  const supportEmail = DAOUDI_CONFIG.brand.supportEmail;
+  const hasSupportEmail = isEmailConfigured(supportEmail);
 
   return (
     <>
@@ -135,13 +172,53 @@ export const SupportAndFooter: React.FC<SupportAndFooterProps> = ({ t }) => {
                     <p className="mt-2 text-sm leading-relaxed text-zinc-400">
                       {t.supportSection.form.successBody}
                     </p>
-                    <button
-                      type="button"
-                      onClick={handleReset}
-                      className="mt-5 inline-flex h-10 items-center justify-center rounded-xl border border-white/15 bg-[#161820] px-4 text-xs font-semibold text-white transition-colors hover:bg-white/10"
-                    >
-                      {t.supportSection.form.sendAnother}
-                    </button>
+                    <div className="mt-5 flex flex-wrap items-center justify-center gap-2.5">
+                      {hasGithub && githubUrl && (
+                        <a
+                          href={buildGitHubIssueUrl(githubUrl, formValues)}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="inline-flex h-10 items-center justify-center gap-2 rounded-xl bg-red-600 px-4 text-xs font-semibold text-white transition-colors hover:bg-red-500"
+                        >
+                          <Github className="h-3.5 w-3.5" aria-hidden="true" />
+                          <span>{t.supportSection.form.openGithubIssue}</span>
+                          <ExternalLink className="h-3 w-3" aria-hidden="true" />
+                        </a>
+                      )}
+                      {hasSupportEmail && supportEmail && (
+                        <a
+                          href={buildSupportMailtoUrl(supportEmail, formValues)}
+                          className="inline-flex h-10 items-center justify-center gap-2 rounded-xl border border-white/15 bg-[#161820] px-4 text-xs font-semibold text-white transition-colors hover:bg-white/10"
+                        >
+                          <Mail className="h-3.5 w-3.5" aria-hidden="true" />
+                          <span>{t.supportSection.form.sendViaEmail}</span>
+                        </a>
+                      )}
+                      <button
+                        type="button"
+                        onClick={handleCopySupportNote}
+                        className="inline-flex h-10 items-center justify-center gap-1.5 rounded-xl border border-white/15 bg-[#161820] px-4 text-xs font-semibold text-white transition-colors hover:bg-white/10"
+                      >
+                        {copiedMessage ? (
+                          <>
+                            <Check className="h-3.5 w-3.5 text-red-400" aria-hidden="true" />
+                            <span>{t.supportSection.form.copiedMessage}</span>
+                          </>
+                        ) : (
+                          <>
+                            <Copy className="h-3.5 w-3.5" aria-hidden="true" />
+                            <span>{t.supportSection.form.copyMessage}</span>
+                          </>
+                        )}
+                      </button>
+                      <button
+                        type="button"
+                        onClick={handleReset}
+                        className="inline-flex h-10 items-center justify-center rounded-xl border border-white/10 px-4 text-xs font-medium text-zinc-300 transition-colors hover:bg-white/10 hover:text-white"
+                      >
+                        {t.supportSection.form.sendAnother}
+                      </button>
+                    </div>
                   </div>
                 ) : (
                   <form onSubmit={handleSubmit} noValidate className="mt-6 space-y-4">
